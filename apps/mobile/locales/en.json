@@ -1,0 +1,27 @@
+{
+  "HomePage": {
+    "title": "कायदा पंडित",
+    "subtitle": "Your intelligent legal assistant for Hindi and English legal queries",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "features": {
+      "ai": {
+        "title": "AI-Powered",
+        "description": "Advanced AI technology to understand and respond to legal queries"
+      },
+      "multilingual": {
+        "title": "Multilingual",
+        "description": "Support for both Hindi and English languages"
+      },
+      "legal": {
+        "title": "Legal Expertise",
+        "description": "Comprehensive legal knowledge and guidance"
+      }
+    },
+    "cta": {
+      "title": "Ready to Get Started?",
+      "description": "Join thousands of users who trust कायदा पंडित for their legal needs",
+      "button": "Start Now"
+    }
+  }
+}
