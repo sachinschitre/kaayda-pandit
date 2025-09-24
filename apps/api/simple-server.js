@@ -95,10 +95,78 @@ app.post('/api/legal/query', (req, res) => {
   });
 });
 
+// Mock Chat Endpoints
+app.post('/api/chat/message', (req, res) => {
+  const { message, language = 'en' } = req.body;
+  console.log(`💬 Chat message: "${message}" in language: ${language}`);
+
+  // Mock AI responses
+  const responses = {
+    en: {
+      'divorce': 'Divorce proceedings in India are governed by various personal laws. The process typically involves filing a petition, serving notice, and court proceedings. For specific advice, please consult a qualified family lawyer.',
+      'property': 'Property registration involves preparing documents, paying stamp duty and registration fees, and submitting to the sub-registrar. The process varies by state and property type.',
+      'default': 'I understand you have a legal question. While I can provide general information, please consult a qualified lawyer for specific legal advice tailored to your situation.'
+    },
+    hi: {
+      'divorce': 'भारत में तलाक की कार्यवाही विभिन्न व्यक्तिगत कानूनों द्वारा शासित है। प्रक्रिया में आमतौर पर अर्जी दायर करना, नोटिस देना और अदालती कार्यवाही शामिल होती है। विशिष्ट सलाह के लिए, कृपया एक योग्य पारिवारिक वकील से सलाह लें।',
+      'property': 'संपत्ति पंजीकरण में दस्तावेज तैयार करना, स्टाम्प शुल्क और पंजीकरण शुल्क का भुगतान करना और उप-पंजीयक को जमा करना शामिल है। प्रक्रिया राज्य और संपत्ति के प्रकार के अनुसार भिन्न होती है।',
+      'default': 'मैं समझता हूं कि आपके पास एक कानूनी प्रश्न है। जबकि मैं सामान्य जानकारी प्रदान कर सकता हूं, अपनी स्थिति के अनुकूल विशिष्ट कानूनी सलाह के लिए कृपया एक योग्य वकील से सलाह लें।'
+    }
+  };
+
+  const disclaimer = {
+    en: '⚠️ Legal Disclaimer: This is not professional legal advice. Please consult a qualified lawyer for specific legal matters.',
+    hi: '⚠️ कानूनी अस्वीकरण: यह व्यावसायिक कानूनी सलाह नहीं है। विशिष्ट कानूनी मामलों के लिए कृपया एक योग्य वकील से सलाह लें।'
+  };
+
+  let response = responses[language]?.default || responses.en.default;
+  const messageLower = message.toLowerCase();
+  
+  if (messageLower.includes('divorce') || messageLower.includes('तलाक')) {
+    response = responses[language]?.divorce || responses.en.divorce;
+  } else if (messageLower.includes('property') || messageLower.includes('संपत्ति')) {
+    response = responses[language]?.property || responses.en.property;
+  }
+
+  const fullResponse = `${response}\n\n${disclaimer[language] || disclaimer.en}`;
+
+  // Simulate processing delay
+  setTimeout(() => {
+    res.status(200).json({
+      success: true,
+      data: {
+        message: fullResponse,
+        conversationId: `conv_${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        language
+      }
+    });
+  }, 1500);
+});
+
+app.post('/api/chat/tts', (req, res) => {
+  const { text, language = 'en' } = req.body;
+  console.log(`🔊 TTS request for: "${text?.substring(0, 50)}..."`);
+  
+  // Mock TTS response
+  setTimeout(() => {
+    res.status(200).json({
+      success: true,
+      data: {
+        audioUrl: `https://api.example.com/tts/${Date.now()}.mp3`,
+        duration: 3.5,
+        language
+      }
+    });
+  }, 1000);
+});
+
 // Start server
 app.listen(PORT, () => {
   console.log(`🚀 API Server running on port ${PORT}`);
   console.log(`📚 Health Check: http://localhost:${PORT}/health`);
   console.log(`📋 Legal Categories: http://localhost:${PORT}/api/legal/categories`);
   console.log(`❓ FAQ: http://localhost:${PORT}/api/legal/faq`);
+  console.log(`💬 Chat Message: POST http://localhost:${PORT}/api/chat/message`);
+  console.log(`🔊 Text-to-Speech: POST http://localhost:${PORT}/api/chat/tts`);
 });

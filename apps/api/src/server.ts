@@ -10,6 +10,7 @@ import { notFoundHandler } from './middleware/notFoundHandler';
 import { authRoutes } from './routes/authRoutes';
 import { userRoutes } from './routes/userRoutes';
 import { legalRoutes } from './routes/legalRoutes';
+import { chatRoutes } from './routes/chatRoutes';
 import { logger } from './utils/logger';
 
 const app = express();
@@ -53,6 +54,7 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/legal', legalRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Error handling middleware
 app.use(notFoundHandler);

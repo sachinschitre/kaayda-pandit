@@ -67,6 +67,15 @@ export default function HomePage() {
                 <span className="mr-2">📚</span>
                 View Demo
               </Button>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-white/30 text-white hover:bg-white/10 text-lg px-8 py-4 rounded-full backdrop-blur-sm"
+                onClick={() => window.location.href = '/chat'}
+              >
+                <span className="mr-2">💬</span>
+                Start Chatting
+              </Button>
             </div>
 
             {/* Stats */}
@@ -166,15 +175,24 @@ export default function HomePage() {
                 <span className="mr-2">🚀</span>
                 Start Free Trial
               </Button>
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-white/30 text-white hover:bg-white/10 text-lg px-8 py-4 rounded-full backdrop-blur-sm"
-                onClick={() => window.location.href = '/demo'}
-              >
-                <span className="mr-2">📚</span>
-                Try Demo
-              </Button>
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="border-white/30 text-white hover:bg-white/10 text-lg px-8 py-4 rounded-full backdrop-blur-sm"
+                    onClick={() => window.location.href = '/demo'}
+                  >
+                    <span className="mr-2">📚</span>
+                    Try Demo
+                  </Button>
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="border-white/30 text-white hover:bg-white/10 text-lg px-8 py-4 rounded-full backdrop-blur-sm"
+                    onClick={() => window.location.href = '/chat'}
+                  >
+                    <span className="mr-2">💬</span>
+                    Chat Now
+                  </Button>
             </div>
           </div>
         </div>

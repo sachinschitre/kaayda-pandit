@@ -28,8 +28,10 @@ model User {
   updatedAt DateTime @updatedAt
   
   // Relations
-  legalQueries LegalQuery[]
-  sessions     Session[]
+  legalQueries   LegalQuery[]
+  sessions       Session[]
+  conversations  Conversation[]
+  voiceSessions  VoiceSession[]
   
   @@map("users")
 }
@@ -141,4 +143,73 @@ model LegalResource {
   updatedAt   DateTime @updatedAt
   
   @@map("legal_resources")
+}
+
+model Conversation {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  title       String?
+  language    String   @default("hi") // hi, en
+  status      String   @default("active") // active, archived
+  
+  // Relations
+  messages    Message[]
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("conversations")
+}
+
+model Message {
+  id              String   @id @default(cuid())
+  conversationId  String
+  conversation    Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  
+  // Message content
+  content         String
+  contentHi       String?  // Hindi version
+  type            String   // user, assistant, system
+  language        String   @default("hi") // hi, en
+  
+  // AI-specific fields
+  model           String?  // openai-gpt-4, anthropic-claude, etc.
+  tokens          Int?     // Token count
+  confidence      Float?   // AI confidence score
+  
+  // Voice-specific fields
+  audioUrl        String?  // URL to audio file
+  audioDuration   Float?   // Duration in seconds
+  transcription   String?  // Speech-to-text result
+  
+  // Metadata
+  metadata        Json?    // Additional metadata
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@map("messages")
+}
+
+model VoiceSession {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  // Voice settings
+  language    String   @default("hi") // hi, en
+  voice       String   @default("default") // Voice type
+  speed       Float    @default(1.0) // Speech speed
+  
+  // Session data
+  isActive    Boolean  @default(true)
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("voice_sessions")
 }
