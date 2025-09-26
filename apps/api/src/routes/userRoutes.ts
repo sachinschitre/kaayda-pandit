@@ -5,16 +5,13 @@ import { asyncHandler } from '../middleware/errorHandler';
 
 const router = Router();
 
-// All routes require authentication
-router.use(authenticateToken);
+// User profile routes (require authentication)
+router.get('/profile', authenticateToken, asyncHandler(userController.getProfile));
+router.put('/profile', authenticateToken, asyncHandler(userController.updateProfile));
+router.delete('/profile', authenticateToken, asyncHandler(userController.deleteProfile));
 
-// User profile routes
-router.get('/profile', asyncHandler(userController.getProfile));
-router.put('/profile', asyncHandler(userController.updateProfile));
-router.delete('/profile', asyncHandler(userController.deleteProfile));
-
-// User preferences
-router.get('/preferences', asyncHandler(userController.getPreferences));
-router.put('/preferences', asyncHandler(userController.updatePreferences));
+// User preferences (require authentication)
+router.get('/preferences', authenticateToken, asyncHandler(userController.getPreferences));
+router.put('/preferences', authenticateToken, asyncHandler(userController.updatePreferences));
 
 export { router as userRoutes };

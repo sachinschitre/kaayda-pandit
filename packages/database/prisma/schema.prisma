@@ -16,7 +16,19 @@ model User {
   name      String
   picture   String?
   password  String?  // Optional for OAuth users
-  provider  String   @default("email") // email, google, etc.
+  provider  String   @default("email") // email, google, phone
+  phoneNumber String? @unique // For OTP-based login
+  
+  // Email verification
+  emailVerified Boolean @default(false)
+  emailVerificationToken String?
+  emailVerificationExpires DateTime?
+  
+  // Phone verification
+  phoneVerified Boolean @default(false)
+  
+  // Profile setup status
+  profileSetupCompleted Boolean @default(false)
   
   // Preferences
   language     String  @default("hi") // hi, en
@@ -32,6 +44,7 @@ model User {
   sessions       Session[]
   conversations  Conversation[]
   voiceSessions  VoiceSession[]
+  otpCodes       OtpCode[]
   
   @@map("users")
 }
@@ -47,6 +60,28 @@ model Session {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   
   @@map("sessions")
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // OTP details
+  code      String
+  phoneNumber String
+  email     String?  // For email OTP
+  type      String   // phone, email
+  purpose   String   // login, verification, password_reset
+  
+  // Status
+  isUsed    Boolean  @default(false)
+  expiresAt DateTime
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  
+  @@map("otp_codes")
 }
 
 model LegalQuery {

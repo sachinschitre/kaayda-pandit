@@ -5,14 +5,29 @@ import { asyncHandler } from '../middleware/errorHandler';
 
 const router = Router();
 
-// Public routes
+// Authentication endpoints
 router.post('/register', asyncHandler(authController.register));
 router.post('/login', asyncHandler(authController.login));
-router.post('/google', asyncHandler(authController.googleAuth));
-router.post('/refresh', asyncHandler(authController.refreshToken));
+router.post('/logout', asyncHandler(authController.logout));
+router.post('/verify-email', asyncHandler(authController.verifyEmail));
+router.post('/resend-verification', asyncHandler(authController.resendVerification));
 
-// Protected routes
-router.post('/logout', authenticateToken, asyncHandler(authController.logout));
-router.get('/me', authenticateToken, asyncHandler(authController.getProfile));
+// Google OAuth
+router.get('/google', asyncHandler(authController.googleAuth));
+router.get('/google/callback', asyncHandler(authController.googleCallback));
+
+// OTP-based authentication
+router.post('/send-otp', asyncHandler(authController.sendOtp));
+router.post('/verify-otp', asyncHandler(authController.verifyOtp));
+router.post('/login-with-phone', asyncHandler(authController.loginWithPhone));
+
+// Password reset
+router.post('/forgot-password', asyncHandler(authController.forgotPassword));
+router.post('/reset-password', asyncHandler(authController.resetPassword));
+
+// Profile management (require authentication)
+router.post('/setup-profile', authenticateToken, asyncHandler(authController.setupProfile));
+router.get('/profile', authenticateToken, asyncHandler(authController.getProfile));
+router.put('/profile', authenticateToken, asyncHandler(authController.updateProfile));
 
 export { router as authRoutes };

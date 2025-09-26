@@ -48,8 +48,29 @@ export default function ChatPage() {
     scrollToBottom();
   }, [messages]);
 
+  // Check authentication on component mount
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = '/auth/login';
+      return;
+    }
+    
+    // Load saved language preference
+    const savedLanguage = localStorage.getItem('language') as 'en' | 'hi' | null;
+    if (savedLanguage) {
+      setLanguage(savedLanguage);
+    }
+  }, []);
+
   const handleSendMessage = async () => {
     if (!inputMessage.trim()) return;
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = '/auth/login';
+      return;
+    }
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -69,6 +90,7 @@ export default function ChatPage() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({
           message: inputMessage,

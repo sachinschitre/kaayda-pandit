@@ -1,3 +1,5 @@
+'use client';
+
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
@@ -23,14 +25,21 @@ export default function HomePage() {
                 कायदा पंडित
               </h1>
             </div>
-            <div className="flex items-center space-x-4">
-              <Button variant="ghost" className="text-white hover:bg-white/10">
-                Sign In
-              </Button>
-              <Button className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white border-0">
-                Get Started
-              </Button>
-            </div>
+                  <div className="flex items-center space-x-4">
+                    <Button 
+                      variant="ghost" 
+                      className="text-white hover:bg-white/10"
+                      onClick={() => window.location.href = '/auth/login'}
+                    >
+                      Sign In
+                    </Button>
+                    <Button 
+                      className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white border-0"
+                      onClick={() => window.location.href = '/auth/register'}
+                    >
+                      Get Started
+                    </Button>
+                  </div>
           </div>
         </div>
       </header>
@@ -53,11 +62,15 @@ export default function HomePage() {
               Your intelligent legal assistant powered by AI. Get instant answers to legal queries in both Hindi and English with expert-level accuracy.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
-              <Button size="lg" className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white text-lg px-8 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300">
-                <span className="mr-2">⚡</span>
-                Start Free Trial
-              </Button>
+                   <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+                     <Button 
+                       size="lg" 
+                       className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white text-lg px-8 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300"
+                       onClick={() => window.location.href = '/auth/register'}
+                     >
+                       <span className="mr-2">⚡</span>
+                       Start Free Trial
+                     </Button>
               <Button 
                 size="lg" 
                 variant="outline" 
@@ -170,11 +183,15 @@ export default function HomePage() {
             <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
               Join thousands of users who trust कायदा पंडित for their legal needs. Get started today and experience the future of legal assistance.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white text-lg px-8 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300">
-                <span className="mr-2">🚀</span>
-                Start Free Trial
-              </Button>
+                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                     <Button 
+                       size="lg" 
+                       className="bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white text-lg px-8 py-4 rounded-full shadow-2xl transform hover:scale-105 transition-all duration-300"
+                       onClick={() => window.location.href = '/auth/register'}
+                     >
+                       <span className="mr-2">🚀</span>
+                       Start Free Trial
+                     </Button>
                   <Button 
                     size="lg" 
                     variant="outline" 
