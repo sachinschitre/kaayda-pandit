@@ -99,6 +99,14 @@ npm run dev
 
 Environment variables are managed through `.env.local` files in each app directory. See individual app READMEs for specific configuration requirements.
 
+## 📐 Strategy & Roadmap
+
+Product planning docs live in [`docs/`](./docs/):
+
+- [Current state assessment](./docs/CURRENT_STATE.md) — what’s implemented (web / mobile / API)
+- [Mobile strategy](./docs/MOBILE_STRATEGY.md) — React Native (Expo) plan; Flutter not recommended
+- [Product rollout canvas](./docs/PRODUCT_ROLLOUT_CANVAS.md) — GTM/GDM parameters (CAC, LTV, payback), pricing, and phased feature roadmap
+
 ## 📄 License
 
 MIT License - see LICENSE file for details.
